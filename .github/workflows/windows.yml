@@ -25,6 +25,12 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
           & $iscc installer\zaman-converter.iss
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist\ZamanGamesConverter -DestinationPath dist\ZamanGamesConverter-portable-0.1.0.zip -Force
+          $h = (Get-FileHash dist\ZamanGamesConverter-portable-0.1.0.zip -Algorithm SHA256).Hash.ToLower()
+          "$h  ZamanGamesConverter-portable-0.1.0.zip" | Out-File -Encoding ascii dist\ZamanGamesConverter-portable-0.1.0.zip.sha256
       - name: Hash the Setup exe
         if: always()
         shell: pwsh
@@ -37,6 +43,7 @@ jobs:
           name: ZamanGamesConverter-Setup
           path: |
             dist/ZamanGamesConverter-Setup-*.exe
+            dist/ZamanGamesConverter-portable-*.zip
             dist/*.sha256
           compression-level: 0
           retention-days: 7
