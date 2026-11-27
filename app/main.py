@@ -3,6 +3,7 @@ import os
 import sys
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
 from . import i18n
@@ -22,6 +23,7 @@ def main():
     os.environ.setdefault('QT_SCALE_FACTOR_ROUNDING_POLICY', 'PassThrough')
     app = QApplication(sys.argv)
     app.setApplicationName('Zaman Games Converter')
+    app.setFont(QFont('Noto Kufi Arabic, Segoe UI, Tahoma', 10))
     while True:
         _apply_language(app, settings.read().get('language', 'ar'))
         app.setStyleSheet(QSS)

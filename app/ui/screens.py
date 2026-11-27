@@ -5,9 +5,27 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QFileDialog, QFrame, QHBoxLayout, QLabel, QProgressBar,
-    QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
+    QCheckBox, QComboBox, QFileDialog, QFrame, QGraphicsDropShadowEffect,
+    QHBoxLayout, QLabel, QProgressBar, QPushButton, QScrollArea, QSizePolicy,
+    QVBoxLayout, QWidget,
 )
+from PySide6.QtGui import QColor
+
+
+def _shadow(widget, blur=30, alpha=70, dy=8):
+    eff = QGraphicsDropShadowEffect(widget)
+    eff.setColor(QColor(0, 0, 0, alpha))
+    eff.setBlurRadius(blur)
+    eff.setOffset(0, dy)
+    widget.setGraphicsEffect(eff)
+
+
+def _glow(widget, color=(77, 155, 245, 95), blur=30):
+    eff = QGraphicsDropShadowEffect(widget)
+    eff.setColor(QColor(*color))
+    eff.setBlurRadius(blur)
+    eff.setOffset(0, 0)
+    widget.setGraphicsEffect(eff)
 
 from ..core import converter
 from ..i18n import tr
@@ -77,6 +95,7 @@ def _card(label_text, combo, hint_text):
     lay.addWidget(lab)
     lay.addWidget(combo)
     lay.addWidget(hint)
+    _shadow(card)
     return card
 
 
@@ -142,6 +161,7 @@ class ConvertScreen(QWidget):
         # drop zone
         self.drop = DropZone()
         self.drop.setMinimumHeight(250)
+        _shadow(self.drop, blur=36, alpha=80, dy=10)
         self.drop.dropped.connect(app.enqueue)
         dl = QVBoxLayout(self.drop)
         dl.setContentsMargins(28, 30, 28, 24)
@@ -228,9 +248,11 @@ class ConvertScreen(QWidget):
         bb.addLayout(st, 1)
         self.btn_start = QPushButton(art.icon('convert', '#ffffff', 21), tr('convert_btn'))
         self.btn_start.setObjectName('convertBtn')
+        _glow(self.btn_start, (77, 155, 245, 100), 34)
         self.btn_start.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.btn_start.clicked.connect(app.start_queue)
         bb.addWidget(self.btn_start)
+        _shadow(bottom)
         root.addWidget(bottom)
 
     def _pick(self):

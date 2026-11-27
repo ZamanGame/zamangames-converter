@@ -110,3 +110,25 @@ def header_tile_pixmap(size=64):
     pix = _render(svg, size * 2, size * 2)
     pix.setDevicePixelRatio(2)
     return pix
+
+
+# Sidebar footer art: our gamepad with gold waves and scattered pixel dots.
+def sidebar_art_pixmap(w=210):
+    base = gamepad_pixmap(w, waves=True)
+    out = QPixmap(base.width(), base.height() + 14)
+    out.fill(Qt.GlobalColor.transparent)
+    p = QPainter(out)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.drawPixmap(0, 0, base)
+    dots = [(14, 18, 4, '#e5b04a', .8), (30, 8, 3, '#58aaff', .6), (176, 12, 3.4, '#e5b04a', .7),
+            (196, 26, 3, '#58aaff', .55), (8, 40, 3, '#58aaff', .5), (186, 44, 4, '#e5b04a', .75),
+            (22, 58, 2.6, '#e5b04a', .5), (200, 62, 2.6, '#58aaff', .45)]
+    from PySide6.QtGui import QColor
+    for x, y, r, c, a in dots:
+        col = QColor(c)
+        col.setAlphaF(a)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(col)
+        p.drawRoundedRect(int(x * w / 210), int(y * w / 210), max(2, int(r * w / 210)), max(2, int(r * w / 210)), 1, 1)
+    p.end()
+    return out

@@ -7,9 +7,17 @@ from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QIcon, QLinearGradient, QPainter, QRadialGradient
 from PySide6.QtSvgWidgets import QSvgWidget
 from PySide6.QtWidgets import (
-    QFrame, QHBoxLayout, QLabel, QMainWindow, QPushButton, QStackedWidget,
-    QVBoxLayout, QWidget,
+    QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QMainWindow,
+    QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
+
+
+def glow(widget, color=(47, 142, 240, 95), blur=26, dx=0, dy=0):
+    eff = QGraphicsDropShadowEffect(widget)
+    eff.setColor(QColor(*color))
+    eff.setBlurRadius(blur)
+    eff.setOffset(dx, dy)
+    widget.setGraphicsEffect(eff)
 
 from ..core import archives, boxart, converter, installer, queue_model, settings, tools as tools_mod
 from ..i18n import tr
@@ -66,12 +74,12 @@ class Central(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
-        g = QLinearGradient(0, 0, w, h)
-        g.setColorAt(0, QColor('#0b1a33'))
-        g.setColorAt(0.55, QColor('#0d1f3c'))
-        g.setColorAt(1, QColor('#081226'))
+        g = QLinearGradient(0, 0, w * 0.7, h)
+        g.setColorAt(0, QColor('#0a1730'))
+        g.setColorAt(0.55, QColor('#081226'))
+        g.setColorAt(1, QColor('#050b1a'))
         p.fillRect(0, 0, w, h, QBrush(g))
-        for cx, cy, r, alpha in ((w * 0.5, -40, w * 0.75, 70), (w * 0.98, h * 0.55, w * 0.5, 36), (-20, h * 0.8, w * 0.42, 30)):
+        for cx, cy, r, alpha in ((w * 0.42, -60, w * 0.8, 60), (w * 1.02, h * 0.5, w * 0.55, 30), (-40, h * 0.85, w * 0.45, 26)):
             rg = QRadialGradient(cx, cy, r)
             rg.setColorAt(0, QColor(47, 142, 240, alpha))
             rg.setColorAt(1, QColor(47, 142, 240, 0))
@@ -134,7 +142,7 @@ class MainWindow(QMainWindow):
             sl.addWidget(b)
         sl.addStretch(1)
         deco = QLabel()
-        deco.setPixmap(art.gamepad_pixmap(170, waves=True))
+        deco.setPixmap(art.sidebar_art_pixmap(205))
         deco.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sl.addWidget(deco)
         foot = QLabel(tr('footer'))
@@ -152,6 +160,7 @@ class MainWindow(QMainWindow):
         tile = QLabel()
         tile.setPixmap(art.header_tile_pixmap(58))
         tile.setFixedSize(58, 58)
+        glow(tile, (88, 170, 255, 90), 26)
         head.addWidget(tile, 0, Qt.AlignmentFlag.AlignTop)
         head_text = QVBoxLayout()
         head_text.setSpacing(3)
@@ -198,6 +207,9 @@ class MainWindow(QMainWindow):
         for k, b in self.nav_buttons.items():
             b.setChecked(k == key)
             b.set_icon(b.icon_name, '#ffffff' if k == key else '#8ea9cf')
+            b.setGraphicsEffect(None)
+            if k == key:
+                glow(b, (77, 155, 245, 110), 28)
 
     # ---- state ----
     def _pin(self):

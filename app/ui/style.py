@@ -9,8 +9,8 @@ QSS = """
 * { font-family: "Segoe UI", "Noto Kufi Arabic", Tahoma, sans-serif; color: #eaf1fb; }
 
 #side {
-  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(13,27,52,235), stop:1 rgba(8,18,38,245));
-  border-left: 1px solid rgba(120,180,255,40);
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(12,25,50,242), stop:1 rgba(5,11,26,248));
+  border-left: 1px solid rgba(130,190,255,34);
 }
 #brandName { font-size: 15px; font-weight: 700; }
 #brandSub { color: #8ea9cf; font-size: 11px; }
@@ -23,7 +23,7 @@ QPushButton#nav {
 QPushButton#nav:hover { color: #eaf1fb; background: rgba(47,142,240,26); }
 QPushButton#nav:checked {
   color: #ffffff;
-  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #2a4a9e, stop:0.6 #2f8ef0, stop:1 #58aaff);
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3a6fd8, stop:0.55 #4d9bf5, stop:1 #6cb1ff);
 }
 #navPill { background: #e8b64c; color: #20263a; font-size: 10px; font-weight: 700; border-radius: 8px; padding: 1px 7px; }
 
@@ -32,9 +32,9 @@ QPushButton#nav:checked {
 #screenTitle { font-size: 18px; font-weight: 700; }
 
 .card, #toolBanner, #bottomBar, #setRow, #verifyBox, .qItem, #queueEmpty {
-  background: rgba(16,35,63,140);
-  border: 1px solid rgba(120,180,255,40);
-  border-radius: 14px;
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(21,44,82,155), stop:1 rgba(10,22,44,150));
+  border: 1px solid rgba(130,190,255,36);
+  border-radius: 16px;
 }
 #cardLabel { font-size: 15px; font-weight: 700; }
 #cardHint { color: #8ea9cf; font-size: 12px; }
@@ -42,7 +42,7 @@ QPushButton#nav:checked {
 #bannerSub { color: #8ea9cf; font-size: 12px; }
 
 QComboBox {
-  background: rgba(8,18,38,180); border: 1px solid rgba(120,180,255,40); border-radius: 9px;
+  background: rgba(6,14,30,190); border: 1px solid rgba(130,190,255,36); border-radius: 10px;
   padding: 10px 14px; font-size: 15px; min-height: 24px;
 }
 QComboBox:focus { border: 1px solid #58aaff; }
@@ -56,15 +56,15 @@ QComboBox QAbstractItemView {
 QComboBox QAbstractItemView::item { min-height: 34px; padding: 4px 12px; border-radius: 7px; }
 QComboBox QAbstractItemView::item:hover { background: rgba(47,142,240,40); }
 
-#chip { background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); color: #8ea9cf; border-radius: 11px; padding: 3px 12px; font-size: 12px; }
+#chip { background: rgba(14,30,58,150); border: 1px solid rgba(130,190,255,32); color: #93b2d8; border-radius: 12px; padding: 4px 13px; font-size: 12px; }
 #chipsLabel { color: #8ea9cf; font-size: 13px; }
 
 #drop {
-  background: rgba(11,26,51,120);
-  border: 2px dashed rgba(88,170,255,90);
-  border-radius: 17px;
+  background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(10,24,48,130), stop:1 rgba(6,14,30,160));
+  border: 2px dashed rgba(88,170,255,75);
+  border-radius: 18px;
 }
-#drop[over="true"] { background: rgba(47,142,240,26); border: 2px dashed #58aaff; }
+#drop[over="true"] { background: rgba(47,142,240,34); border: 2px dashed #6cb1ff; }
 #dropTitle { font-size: 19px; font-weight: 700; }
 #dropHint { color: #8ea9cf; font-size: 13px; }
 
@@ -72,7 +72,7 @@ QPushButton {
   background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); border-radius: 10px;
   padding: 10px 18px; font-size: 14px;
 }
-QPushButton:hover { border: 1px solid #58aaff; }
+QPushButton:hover { border: 1px solid rgba(88,170,255,160); }
 QPushButton#primary, QPushButton#browse {
   background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #58aaff, stop:0.6 #2f8ef0, stop:1 #2a4a9e);
   border: none; color: white; font-weight: 600;
@@ -92,7 +92,7 @@ QPushButton#toggle[on="true"] { color: #eaf1fb; border: 1px solid #58aaff; backg
 #convertBtn:disabled { background: rgba(47,142,240,70); color: rgba(255,255,255,120); }
 
 #outPath {
-  background: rgba(8,18,38,180); border: 1px solid rgba(120,180,255,40); border-radius: 10px;
+  background: rgba(6,14,30,190); border: 1px solid rgba(130,190,255,36); border-radius: 10px;
   padding: 10px 14px; font-size: 13px;
 }
 #outLabel { color: #8ea9cf; font-size: 14px; }
