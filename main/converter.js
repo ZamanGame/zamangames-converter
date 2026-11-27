@@ -99,15 +99,23 @@ class Queue {
   snapshot() {
     return { outDir: this.outDir, running: this.running, items: this.items.map((i) => ({ ...i })) };
   }
-  add(paths) {
+  // entries: file paths, or { input, label?, outBase? } for files extracted from an archive
+  // (label = archive name for display, outBase = the archive's folder for beside-source output).
+  add(entries) {
     const added = []; const skipped = [];
-    for (const p of paths || []) {
+    for (const e of entries || []) {
+      const p = typeof e === 'string' ? e : e && e.input;
       const mode = detectMode(p);
       let exists = false; try { exists = fs.existsSync(p); } catch { /* unreadable */ }
       if (!mode || !exists) { skipped.push(p); continue; }
       if (this.items.some((i) => i.input === p && (i.status === 'queued' || i.status === 'running'))
         || added.some((i) => i.input === p)) { skipped.push(p); continue; }
-      added.push({ id: nextId++, input: p, mode, status: 'queued', pct: 0, out: null, error: null, reason: null });
+      added.push({
+        id: nextId++, input: p, mode, status: 'queued', pct: 0, out: null, error: null, reason: null,
+        label: (typeof e === 'object' && e && e.label) || path.basename(p),
+        outBase: (typeof e === 'object' && e && e.outBase) || null,
+        cover: null,
+      });
     }
     this.items.push(...added);
     this._emit();
@@ -137,7 +145,7 @@ class Queue {
       const ctrl = new AbortController();
       this._current = ctrl;
       it.status = 'running'; it.pct = 0;
-      it.out = outPathFor(it.input, this.outDir);
+      it.out = outPathFor(it.input, this.outDir || it.outBase);
       this._emit();
       const r = await convert({
         chdman, input: it.input, mode: it.mode, out: it.out, signal: ctrl.signal,
@@ -147,6 +155,7 @@ class Queue {
       else if (r.error === 'cancelled') { it.status = 'cancelled'; it.pct = 0; }
       else { it.status = 'error'; it.error = r.error; it.reason = r.reason || null; }
       this._emit();
+      if (r.ok && this.onItemDone) { try { await this.onItemDone(it); } catch { /* hook */ } this._emit(); }
     }
     this._current = null;
     this.running = false; this._emit();
