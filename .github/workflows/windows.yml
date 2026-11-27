@@ -6,21 +6,25 @@ on:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: 20
-          cache: npm
+          python-version: '3.12'
+          cache: pip
       - name: Install dependencies
-        run: npm ci
+        run: pip install -r requirements.txt
       - name: Unit tests
-        run: npm test
-      - name: Build Setup exe (electron-builder NSIS)
-        run: npm run setup:win
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: pytest -q
+      - name: PyInstaller build
+        run: pyinstaller --noconfirm --clean zamangames-converter.spec
+      - name: Build Setup exe (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc installer\zaman-converter.iss
       - name: Hash the Setup exe
         if: always()
         shell: pwsh

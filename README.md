@@ -1,18 +1,18 @@
-# محوّل ألعاب زمان (Zaman Games Converter)
+# Zaman Games Converter (محوّل ألعاب زمان)
 
-برنامج ويندوز لتحويل نسخ الأقراص اللي بتملكها (cue, gdi, toc, bin, iso) لصيغة CHD المضغوطة.
+Windows desktop app that converts your own game disc images into CHD, one compressed file per disc.
 
-- قائمة تحويل كاملة: ضيف ملفات أو فولدرات، تقدّم لكل ملف، إلغاء لأي ملف.
-- حفظ جنب الملف الأصلي أو في فولدر من اختيارك، من غير ما أي ملف موجود يتبدل.
-- أداة chdman الرسمية بتتنزّل من أول تشغيل بضغطة واحدة (نسخة مثبتة وبصمة SHA-256 متأكد منها).
-- البرنامج مش بييجي معاه أي ألعاب أو ملفات نظام. حوّل نسخ أقراصك اللي بتملكها بس.
+- Convert .cue/.bin/.gdi/.toc (CD) and .iso (DVD) to CHD through the official chdman tool (pinned MAME release, sha256-verified on download).
+- Accepts .zip/.7z/.rar archives: extracts, then converts what is inside.
+- Optional cover-art match beside each converted CHD (libretro thumbnails, chosen system only).
+- Queue with per-file progress and cancel, plus a CHD verify tool.
+- Arabic-first RTL UI, PySide6 (Qt) native Windows app.
 
-© 2026 سنا للبرمجيات (Sana Software). كل الحقوق محفوظة.
+Proprietary software - (c) 2026 Sana Software. All rights reserved. Not open source.
+Convert only discs you own. The app ships with no games and no system files.
 
-## Build
-
-```
-npm ci
-npm test
-npm run setup:win
-```
+## Development
+- `pip install -r requirements.txt`
+- Tests: `pytest -q`
+- Run: `python -m app.main`
+- Build: `pyinstaller --noconfirm zamangames-converter.spec`, then compile `installer/zaman-converter.iss` with Inno Setup 6 (CI does both on windows-latest).

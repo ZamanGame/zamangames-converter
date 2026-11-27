@@ -1,5 +1,6 @@
-node_modules/
+__pycache__/
+*.pyc
+build/
 dist/
-bundle/
-ci-out*/
-qa/
+node_modules/
+.pytest_cache/
