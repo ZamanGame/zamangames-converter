@@ -12,6 +12,7 @@ ICON_PATHS = {
     'about': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.01"/>',
     'folder': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
     'upload': '<path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+    'folder-plus': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v6m-3-3h6"/>',
 }
 
 
@@ -59,21 +60,14 @@ def _gamepad(stroke, px, waves=False):
 def gamepad_pixmap(w, faint=False, waves=False):
     svg = _gamepad('#58aaff', '#58aaff', waves)
     h = round(w * 150 / 210)
-    pix = _render(svg, w * 2, h * 2)
-    pix.setDevicePixelRatio(2)
+    pix = _render(svg, w, h)
     if faint:
-        p = QPainter(pix)
-        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
-        p.fillRect(pix.rect(), Qt.GlobalColor.black)
-        p.end()
-        # low alpha: rebuild with painter opacity
         out = QPixmap(pix.size())
         out.fill(Qt.GlobalColor.transparent)
         p = QPainter(out)
-        p.setOpacity(0.055)
+        p.setOpacity(0.13)
         p.drawPixmap(0, 0, pix)
         p.end()
-        out.setDevicePixelRatio(2)
         return out
     return pix
 
@@ -97,5 +91,22 @@ SWOOSH_SVG = (
 def swoosh_pixmap(w):
     h = round(w * 150 / 460)
     pix = _render(SWOOSH_SVG, w * 2, h * 2)
+    pix.setDevicePixelRatio(2)
+    return pix
+
+
+# Header badge: our pixel-Z gamepad line-art in a rounded gradient tile.
+def header_tile_pixmap(size=64):
+    inner = _gamepad('#ffffff', '#ffd97a').replace(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150" fill="none">', '').replace('</svg>', '')
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        f'<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="#58aaff"/><stop offset=".55" stop-color="#2f8ef0"/>'
+        f'<stop offset="1" stop-color="#2a4a9e"/></linearGradient></defs>'
+        f'<rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="url(#tg)"/>'
+        f'<rect x="1.5" y="1.5" width="61" height="61" rx="17" fill="none" stroke="#7dbcff" stroke-opacity=".6"/>'
+        f'<g transform="translate(10.5,17) scale(0.205)">{inner}</g></svg>')
+    pix = _render(svg, size * 2, size * 2)
     pix.setDevicePixelRatio(2)
     return pix

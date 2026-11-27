@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core import archives, boxart, converter, installer, queue_model, settings, tools as tools_mod
+from ..i18n import tr
 from . import art
 from .screens import AboutScreen, ConvertScreen, QueueScreen, SettingsScreen, ToolsScreen
 
@@ -21,11 +22,11 @@ ASSETS = resource_path(os.path.join('assets', 'brand'))
 VERSION = '0.1.0'
 
 NAV = [
-    ('convert', 'تحويل', 'convert'),
-    ('queue', 'الطابور', 'queue'),
-    ('settings', 'الإعدادات', 'settings'),
-    ('tools', 'أدوات', 'tools'),
-    ('about', 'عن البرنامج', 'about'),
+    ('convert', 'nav_convert', 'convert'),
+    ('queue', 'nav_queue', 'queue'),
+    ('settings', 'nav_settings', 'settings'),
+    ('tools', 'nav_tools', 'tools'),
+    ('about', 'nav_about', 'about'),
 ]
 
 
@@ -57,7 +58,7 @@ class NavButton(QPushButton):
 
     def set_icon(self, name, color):
         self.icon_name = name
-        self.icon.setPixmap(art.icon(name, color, 16).pixmap(16, 16))
+        self.icon.setPixmap(art.icon(name, color, 20).pixmap(20, 20))
 
 
 class Central(QWidget):
@@ -85,7 +86,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.version = VERSION
-        self.setWindowTitle('محوّل ألعاب زمان')
+        self.setWindowTitle(tr('app_title'))
         self.setWindowIcon(QIcon(os.path.join(ASSETS, 'icon.png')))
         self.resize(1350, 850)
 
@@ -108,25 +109,26 @@ class MainWindow(QMainWindow):
         # sidebar (rightmost in RTL)
         side = QFrame()
         side.setObjectName('side')
-        side.setFixedWidth(212)
+        side.setFixedWidth(240)
         sl = QVBoxLayout(side)
         sl.setContentsMargins(14, 18, 14, 14)
         sl.setSpacing(4)
         logo = QSvgWidget(os.path.join(ASSETS, 'logo-mark.svg'))
-        logo.setFixedSize(46, 46)
+        logo.setFixedSize(62, 62)
         sl.addWidget(logo, 0, Qt.AlignmentFlag.AlignCenter)
-        name = QLabel('محوّل ألعاب زمان')
+        name = QLabel(tr('brand_name'))
         name.setObjectName('brandName')
+        name.setWordWrap(True)
         name.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        sub = QLabel('Zaman Games Converter')
+        sub = QLabel(tr('brand_sub'))
         sub.setObjectName('brandSub')
         sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sl.addWidget(name)
         sl.addWidget(sub)
-        sl.addSpacing(22)
+        sl.addSpacing(26)
         self.nav_buttons = {}
-        for key, label, ic in NAV:
-            b = NavButton(ic, label)
+        for key, label_key, ic in NAV:
+            b = NavButton(ic, tr(label_key))
             b.clicked.connect(lambda _c=False, k=key: self._nav(k))
             self.nav_buttons[key] = b
             sl.addWidget(b)
@@ -135,7 +137,7 @@ class MainWindow(QMainWindow):
         deco.setPixmap(art.gamepad_pixmap(170, waves=True))
         deco.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sl.addWidget(deco)
-        foot = QLabel('© 2026 سنا للبرمجيات')
+        foot = QLabel(tr('footer'))
         foot.setObjectName('sideFoot')
         foot.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sl.addWidget(foot)
@@ -145,16 +147,24 @@ class MainWindow(QMainWindow):
         content = QVBoxLayout()
         content.setContentsMargins(26, 22, 26, 20)
         content.setSpacing(6)
-        head = QVBoxLayout()
-        head.setSpacing(2)
+        head = QHBoxLayout()
+        head.setSpacing(16)
+        tile = QLabel()
+        tile.setPixmap(art.header_tile_pixmap(58))
+        tile.setFixedSize(58, 58)
+        head.addWidget(tile, 0, Qt.AlignmentFlag.AlignTop)
+        head_text = QVBoxLayout()
+        head_text.setSpacing(3)
         self.page_title = QLabel()
         self.page_title.setObjectName('pageTitle')
         self.page_sub = QLabel()
         self.page_sub.setObjectName('pageSub')
-        head.addWidget(self.page_title)
-        head.addWidget(self.page_sub)
+        head_text.addWidget(self.page_title)
+        head_text.addWidget(self.page_sub)
+        head.addLayout(head_text)
+        head.addStretch(1)
         content.addLayout(head)
-        content.addSpacing(14)
+        content.addSpacing(16)
         self.stack = QStackedWidget()
         self.screens = {
             'convert': ConvertScreen(self),
@@ -169,11 +179,11 @@ class MainWindow(QMainWindow):
         h.addLayout(content, 1)
 
         self.titles = {
-            'convert': ('تحويل الأقراص إلى CHD', 'وحّد أقراص ألعابك في ملف واحد خفيف.'),
-            'queue': ('طابور التحويل', 'تابع التقدّم ملف بملف.'),
-            'settings': ('الإعدادات', 'مكان الحفظ والغلاف وأداة التحويل.'),
-            'tools': ('أدوات', 'فحص ملفات CHD والتأكد من سلامتها.'),
-            'about': ('عن البرنامج', ''),
+            'convert': ('t_convert_title', 't_convert_sub'),
+            'queue': ('t_queue_title', 't_queue_sub'),
+            'settings': ('t_settings_title', 't_settings_sub'),
+            'tools': ('t_tools_title', 't_tools_sub'),
+            'about': ('t_about_title', ''),
         }
         self._nav('convert')
         self.refresh()
@@ -181,10 +191,10 @@ class MainWindow(QMainWindow):
     # ---- navigation ----
     def _nav(self, key):
         self.stack.setCurrentWidget(self.screens[key])
-        title, sub = self.titles[key]
-        self.page_title.setText(title)
-        self.page_sub.setText(sub)
-        self.page_sub.setVisible(bool(sub))
+        title_key, sub_key = self.titles[key]
+        self.page_title.setText(tr(title_key))
+        self.page_sub.setText(tr(sub_key) if sub_key else '')
+        self.page_sub.setVisible(bool(sub_key))
         for k, b in self.nav_buttons.items():
             b.setChecked(k == key)
             b.set_icon(b.icon_name, '#ffffff' if k == key else '#8ea9cf')
@@ -205,6 +215,14 @@ class MainWindow(QMainWindow):
 
     def chdman_path(self):
         return installer.find_exe(self.tool_dir())
+
+    def set_language(self, lang):
+        if lang == self.cfg.get('language', 'ar'):
+            return
+        self.cfg['language'] = lang
+        settings.write(self.cfg)
+        from PySide6.QtWidgets import QApplication
+        QApplication.exit(1001)
 
     def set_pref(self, key, value):
         self.cfg[key] = value
@@ -301,7 +319,7 @@ class MainWindow(QMainWindow):
     def verify(self, path):
         exe = self.chdman_path()
         if not exe:
-            self.bridge.verify_event.emit({'state': 'err', 'reason': 'أداة chdman مش متثبتة'})
+            self.bridge.verify_event.emit({'state': 'err', 'reason': tr('verify_no_tool')})
             return
 
         screen = self.screens['tools']

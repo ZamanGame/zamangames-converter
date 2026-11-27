@@ -13,12 +13,12 @@ QSS = """
   border-left: 1px solid rgba(120,180,255,40);
 }
 #brandName { font-size: 15px; font-weight: 700; }
-#brandSub { color: #8ea9cf; font-size: 10px; }
+#brandSub { color: #8ea9cf; font-size: 11px; }
 #sideFoot { color: #8ea9cf; font-size: 10px; border-top: 1px solid rgba(120,180,255,40); padding-top: 10px; }
 
 QPushButton#nav {
-  background: transparent; border: 1px solid transparent; border-radius: 19px;
-  color: #8ea9cf; font-size: 14px; padding: 9px 14px; text-align: left;
+  background: transparent; border: 1px solid transparent; border-radius: 22px;
+  color: #8ea9cf; font-size: 15px; padding: 12px 16px; text-align: left;
 }
 QPushButton#nav:hover { color: #eaf1fb; background: rgba(47,142,240,26); }
 QPushButton#nav:checked {
@@ -27,34 +27,37 @@ QPushButton#nav:checked {
 }
 #navPill { background: #e8b64c; color: #20263a; font-size: 10px; font-weight: 700; border-radius: 8px; padding: 1px 7px; }
 
-#pageTitle { font-size: 25px; font-weight: 700; }
-#pageSub { color: #8ea9cf; font-size: 13px; }
-#screenTitle { font-size: 17px; font-weight: 700; }
+#pageTitle { font-size: 30px; font-weight: 800; }
+#pageSub { color: #8ea9cf; font-size: 14px; }
+#screenTitle { font-size: 18px; font-weight: 700; }
 
 .card, #toolBanner, #bottomBar, #setRow, #verifyBox, .qItem, #queueEmpty {
   background: rgba(16,35,63,140);
   border: 1px solid rgba(120,180,255,40);
   border-radius: 14px;
 }
-#cardLabel { font-size: 14px; font-weight: 700; }
-#cardHint { color: #8ea9cf; font-size: 11px; }
-#bannerText { font-size: 13px; font-weight: 700; }
-#bannerSub { color: #8ea9cf; font-size: 11px; }
+#cardLabel { font-size: 15px; font-weight: 700; }
+#cardHint { color: #8ea9cf; font-size: 12px; }
+#bannerText { font-size: 14px; font-weight: 700; }
+#bannerSub { color: #8ea9cf; font-size: 12px; }
 
 QComboBox {
   background: rgba(8,18,38,180); border: 1px solid rgba(120,180,255,40); border-radius: 9px;
-  padding: 8px 12px; font-size: 14px; min-height: 22px;
+  padding: 10px 14px; font-size: 15px; min-height: 24px;
 }
 QComboBox:focus { border: 1px solid #58aaff; }
 QComboBox::drop-down { border: none; width: 30px; }
 QComboBox::down-arrow { image: url(__ASSETS__/ui/chevron-down.svg); width: 13px; height: 13px; }
 QComboBox QAbstractItemView {
   background: #0d1e38; border: 1px solid rgba(120,180,255,60); color: #eaf1fb;
-  selection-background-color: #2f8ef0; selection-color: white; padding: 4px; outline: none;
+  selection-background-color: rgba(47,142,240,90); selection-color: white; padding: 6px; outline: none;
+  border-radius: 10px;
 }
+QComboBox QAbstractItemView::item { min-height: 34px; padding: 4px 12px; border-radius: 7px; }
+QComboBox QAbstractItemView::item:hover { background: rgba(47,142,240,40); }
 
-#chip { background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); color: #8ea9cf; border-radius: 10px; padding: 2px 10px; font-size: 11px; }
-#chipsLabel { color: #8ea9cf; font-size: 12px; }
+#chip { background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); color: #8ea9cf; border-radius: 11px; padding: 3px 12px; font-size: 12px; }
+#chipsLabel { color: #8ea9cf; font-size: 13px; }
 
 #drop {
   background: rgba(11,26,51,120);
@@ -62,12 +65,12 @@ QComboBox QAbstractItemView {
   border-radius: 17px;
 }
 #drop[over="true"] { background: rgba(47,142,240,26); border: 2px dashed #58aaff; }
-#dropTitle { font-size: 17px; font-weight: 700; }
-#dropHint { color: #8ea9cf; font-size: 12px; }
+#dropTitle { font-size: 19px; font-weight: 700; }
+#dropHint { color: #8ea9cf; font-size: 13px; }
 
 QPushButton {
-  background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); border-radius: 9px;
-  padding: 8px 16px; font-size: 13px;
+  background: rgba(16,35,63,160); border: 1px solid rgba(120,180,255,40); border-radius: 10px;
+  padding: 10px 18px; font-size: 14px;
 }
 QPushButton:hover { border: 1px solid #58aaff; }
 QPushButton#primary, QPushButton#browse {
@@ -82,27 +85,27 @@ QPushButton#toggle { color: #8ea9cf; }
 QPushButton#toggle[on="true"] { color: #eaf1fb; border: 1px solid #58aaff; background: rgba(47,142,240,40); }
 
 #convertBtn {
-  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #58aaff, stop:0.55 #2f8ef0, stop:1 #2a4a9e);
-  border: none; border-radius: 12px; color: white; font-size: 16px; font-weight: 700; padding: 13px 38px;
+  background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #8fc6ff, stop:0.5 #4d9bf5, stop:1 #2a5fc9);
+  border: none; border-radius: 13px; color: white; font-size: 17px; font-weight: 700; padding: 15px 44px;
 }
-#convertBtn:hover { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #7dbcff, stop:0.55 #58aaff, stop:1 #2f8ef0); }
+#convertBtn:hover { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #a5d2ff, stop:0.5 #6cb1ff, stop:1 #3a7ae0); }
 #convertBtn:disabled { background: rgba(47,142,240,70); color: rgba(255,255,255,120); }
 
 #outPath {
-  background: rgba(8,18,38,180); border: 1px solid rgba(120,180,255,40); border-radius: 9px;
-  padding: 8px 12px; font-size: 12px;
+  background: rgba(8,18,38,180); border: 1px solid rgba(120,180,255,40); border-radius: 10px;
+  padding: 10px 14px; font-size: 13px;
 }
-#outLabel { color: #8ea9cf; font-size: 13px; }
+#outLabel { color: #8ea9cf; font-size: 14px; }
 
-QCheckBox { font-size: 13px; spacing: 7px; }
-QCheckBox::indicator { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(120,180,255,60); background: rgba(8,18,38,180); }
-QCheckBox::indicator:checked { background: #2f8ef0; border: 1px solid #2f8ef0; image: none; }
+QCheckBox { font-size: 14px; spacing: 8px; }
+QCheckBox::indicator { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(120,180,255,60); background: rgba(8,18,38,180); }
+QCheckBox::indicator:checked { background: #2f8ef0; border: 1px solid #2f8ef0; image: url(__ASSETS__/ui/check.svg); }
 #infoDot { color: #8ea9cf; border: 1px solid #8ea9cf; border-radius: 8px; font-size: 10px; min-width: 16px; max-width: 16px; min-height: 16px; max-height: 16px; qproperty-alignment: AlignCenter; }
 
-#bstatTitle { font-size: 14px; font-weight: 700; }
-#bstatSub { color: #8ea9cf; font-size: 11px; }
+#bstatTitle { font-size: 15px; font-weight: 700; }
+#bstatSub { color: #8ea9cf; font-size: 12px; }
 
-#qName { font-size: 13px; }
+#qName { font-size: 14px; }
 #qBadge { background: rgba(47,142,240,40); color: #7dbcff; border: 1px solid rgba(120,180,255,40); border-radius: 9px; padding: 2px 9px; font-size: 10px; }
 #coverBadge { color: #8ea9cf; border: 1px solid rgba(120,180,255,40); border-radius: 9px; padding: 2px 9px; font-size: 10px; }
 #coverBadge[found="true"] { color: #3ec97e; }
@@ -120,8 +123,8 @@ QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0
 QProgressBar[ok="true"]::chunk { background: #3ec97e; }
 QProgressBar[err="true"]::chunk { background: #f06a6a; }
 
-#setTitle { font-size: 13px; font-weight: 700; }
-#setSub { color: #8ea9cf; font-size: 11px; }
+#setTitle { font-size: 14px; font-weight: 700; }
+#setSub { color: #8ea9cf; font-size: 12px; }
 #aboutTitle { font-size: 20px; font-weight: 700; }
 #aboutEn { color: #8ea9cf; font-size: 12px; }
 #aboutLegal { font-size: 13px; }
