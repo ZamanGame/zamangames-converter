@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>محوّل ألعاب زمان</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/brand/logo-mark.svg" alt="" width="34" height="34"><div><b>محوّل ألعاب زمان</b><small>Zaman Games Converter</small></div></div>
+  <div class="toolbox" id="toolState"></div>
+</header>
+
+<div class="tool-banner hidden" id="toolBanner">
+  <div>
+    <b>أداة التحويل مش متثبتة</b>
+    <p>محتاجين أداة chdman الرسمية عشان التحويل. نزّلها مرة واحدة وهتفضل جاهزة.</p>
+  </div>
+  <button class="btn primary" id="btnInstall">نزّل الأداة</button>
+  <div class="dl-prog hidden" id="dlProg"><div class="bar"><i id="dlFill"></i></div><span id="dlPct"></span></div>
+</div>
+
+<main>
+  <section class="drop" id="drop">
+    <div class="drop-in">
+      <b>سحّب ملفات الأقراص هنا</b>
+      <span class="hint">cue, gdi, toc, bin, iso</span>
+      <div class="row">
+        <button class="btn" id="btnFiles">اختار ملفات</button>
+        <button class="btn" id="btnFolder">اختار فولدر</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="opts">
+    <span>مكان الحفظ:</span>
+    <button class="btn toggle on" id="optBeside">جنب الملف الأصلي</button>
+    <button class="btn toggle" id="optDir">فولدر معيّن</button>
+    <span class="dir-label" id="dirLabel"></span>
+  </section>
+
+  <section class="queue">
+    <div class="q-head">
+      <b>قائمة التحويل</b>
+      <span id="qCount"></span>
+      <button class="btn ghost" id="btnClear">مسح اللي خلص</button>
+      <button class="btn primary big" id="btnStart">ابدأ التحويل</button>
+    </div>
+    <div class="q-list" id="qList"></div>
+    <div class="q-empty" id="qEmpty">القائمة فاضية. ضيف ملفات أقراص من فوق.</div>
+  </section>
+</main>
+
+<footer>
+  <span>حوّل نسخ أقراصك اللي بتملكها بس. البرنامج مش بييجي معاه أي ألعاب.</span>
+  <span class="copy">© سنا للبرمجيات</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "zamangames-converter",
+  "productName": "Zaman Games Converter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zaman Games Converter",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "author": "Sana Software",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "setup:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.zamangames.converter",
+    "files": [
+      "main.js",
+      "preload.js",
+      "main/**/*",
+      "src/**/*",
+      "data/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ZamanGamesConverter-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "محوّل ألعاب زمان",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "ar_SA",
+        "en_US"
+      ]
+    },
+    "copyright": "© 2026 Sana Software (سنا للبرمجيات)",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

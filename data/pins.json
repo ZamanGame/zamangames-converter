@@ -1,0 +1,16 @@
+{
+  "chdman": {
+    "name": "chdman (MAME tools)",
+    "version": "0.289",
+    "site": "https://github.com/mamedev/mame/releases/latest",
+    "exe": "^chdman\\.exe$",
+    "parts": [
+      {
+        "url": "https://github.com/mamedev/mame/releases/download/mame0289/mame0289b_x64.exe",
+        "type": "7z",
+        "sha256": "a1aa7912168c9d1b05e611906bc21b8b9be3935822aead36d12a1da363150b7d",
+        "bytes": 87626249
+      }
+    ]
+  }
+}
