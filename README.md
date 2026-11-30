@@ -15,4 +15,5 @@ Convert only discs you own. The app ships with no games and no system files.
 - `pip install -r requirements.txt`
 - Tests: `pytest -q`
 - Run: `python -m app.main`
-- Build: `pyinstaller --noconfirm zamangames-converter.spec`, then compile `installer/zaman-converter.iss` with Inno Setup 6 (CI does both on windows-latest).
+- Build (on Windows, by hand, no GitHub Actions): `pyinstaller --noconfirm zamangames-converter.spec`, then zip the output folder `dist/ZamanGamesConverter` as `ZamanGamesConverter-portable-<version>.zip` (exe at the zip root, as the launcher's pin in zamangames-windows `data/emulator-pins.json` expects). Release: upload the zip to https://github.com/ZamanGame/zamangames-converter-releases.
+- Repos: code here (private), binaries in zamangames-converter-releases (public).

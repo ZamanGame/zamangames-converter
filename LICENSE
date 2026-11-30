@@ -1,0 +1,7 @@
+Copyright (c) 2026 Sana Software (سنا للبرمجيات), Egypt. All rights reserved.
+
+Zaman Games Converter is proprietary software. This source code is private and no license
+is granted to copy, modify or redistribute it. The released binaries may be used free of
+charge to convert disc images you own.
+
+Third-party components keep their own licenses (PySide6/Qt, MAME chdman, PyInstaller).
